@@ -47,7 +47,7 @@ create table if not exists public.recurring_payments (
   total_amount numeric(16,2),
   regular_amount numeric(16,2) not null check (regular_amount >= 0),
   final_amount numeric(16,2),
-  terms integer not null check (terms > 0),
+  terms integer check (terms > 0),
   start_date date not null,
   period text not null check (period in ('daily','weekly','biweekly','every3weeks','monthly','bimonthly','quarterly','sixmonthly','yearly')),
   category text not null default 'Bills',
@@ -92,3 +92,22 @@ do $$ declare t text; begin
     execute format('create policy "Users manage own %I" on public.%I for all using (auth.uid() = user_id) with check (auth.uid() = user_id)', t, t);
   end loop;
 end $$;
+
+-- Allow signed-in users to reach these tables through the Supabase Data API.
+-- (Newer Supabase projects no longer do this automatically.)
+-- Row Level Security above still limits each user to their own rows.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.accounts, public.transactions, public.transfers,
+  public.recurring_payments, public.debts, public.settings
+to authenticated;
+
+-- Included from update-1.sql, so this file is always complete.
+
+-- Allow recurring payments with no end date (such as rent).
+alter table public.recurring_payments alter column terms drop not null;
+
+-- Store the amount received when a transfer is between two currencies.
+alter table public.transfers add column if not exists to_amount numeric(16,2) check (to_amount > 0);
+
+notify pgrst, 'reload schema';
