@@ -41,3 +41,23 @@ i.income,.bar.income{background:#315ee8}i.expense,.bar.expense{background:#e0672
 .month-table table{width:100%;border-collapse:collapse;font-size:12px}.month-table th,.month-table td{text-align:right;padding:7px 4px;border-bottom:1px solid #f0f2f6;font-variant-numeric:tabular-nums}.month-table th:first-child,.month-table td:first-child{text-align:left}.month-table th{color:#66728a}
 .cat-list{display:grid;gap:13px}.cat-row{display:grid;grid-template-columns:1fr auto 38px;gap:5px 8px;align-items:baseline;font-size:13px}.cat-name{overflow-wrap:anywhere}.cat-row small{text-align:right}.cat-track{grid-column:1/-1;height:8px}.cat-track i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0}
 @media(max-width:720px){.row-actions{flex-direction:column}.stat-grid.three{grid-template-columns:1fr 1fr}.stat-grid.three>:last-child{grid-column:1/-1}.report-bar .calendar-controls{flex:1;justify-content:flex-end}.report-title{min-width:0}.bars-axis{width:36px}.panel-head{gap:10px}}
+
+/* Approximate amounts in the main currency */
+.approx,.panel small.approx,.account-card small.approx,.debt-numbers small.approx,.panel .right small.approx{display:block;font:400 12px 'DM Sans',sans-serif;color:#66728a;margin-top:3px;white-space:nowrap}.event-row strong,.list-row>b{text-align:right}
+.estimate{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:5px;font-size:12px;color:#66728a}.estimate .link-btn{padding:0;font-size:12px}
+.fx-row{display:flex;align-items:center;gap:12px;color:#66728a;max-width:620px}.fx-row>svg{flex:none}.fx-box{flex:1;min-width:0;display:flex;border:1px solid #e2e7ef;border-radius:8px;overflow:hidden}.fx-box:focus-within{border-color:#7794f0;box-shadow:0 0 0 3px #315ee812}.fx-box select,.fx-box input{border:0;background:#fff;color:#273449;padding:10px;outline:none;font-size:14px}.fx-box select{background:#f5f7fb;font-weight:700}.fx-box input{flex:1;width:100%;min-width:0}.fx-note{font-size:12px;color:#66728a;margin:10px 0 0;line-height:1.5}
+/* Calendar items */
+.day-event{display:block;padding:3px 5px}.day-event>b,.day-event>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day-event>b{color:#273449}.day-more{font-size:11px;color:#66728a}
+.month-row{width:100%;border:0;border-bottom:1px solid #f0f2f6;background:transparent;text-align:left;color:inherit}.month-row:hover{background:#f7f9fc}
+/* Report categories */
+.cat summary{list-style:none;cursor:pointer}.cat summary::-webkit-details-marker{display:none}.cat summary:hover .cat-name,.cat[open] .cat-name{color:#315ee8}.cat-name::after{content:'›';display:inline-block;margin-left:6px;color:#8a96a8}.cat[open] .cat-name::after{transform:rotate(90deg)}
+.cat-items{padding:8px 0 4px 10px;font-size:12px;color:#66728a}.cat-items div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.cat-items b{color:#273449}
+@media(max-width:720px){.fx-row{flex-direction:column;align-items:stretch;gap:8px}.fx-row>svg{align-self:center;transform:rotate(90deg)}.fx-box select,.fx-box input{font-size:16px}.day-event{padding:2px 3px}.day-event,.day-more,.panel .day small{font-size:10px}}
+@media(max-width:720px){.day{padding:4px 2px}.day-event{padding:2px}.day-event>span{text-overflow:clip;letter-spacing:-.2px}.day-event>b{letter-spacing:-.2px}}
+
+/* Transfers */
+.neutral{color:#273449}.transaction-icon.transfer{background:#edf2ff;color:#315ee8}.transfer-dot{background:#315ee8}.day-event.transfer{background:#edf2ff;color:#315ee8}
+.day-balances{display:grid;gap:2px;text-align:right;white-space:nowrap}.day-balances span+span{font-size:13px;font-weight:400;color:#66728a}
+.move-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f6;font-size:13px}.move-row small{display:block;margin-top:3px}.move-row b{white-space:nowrap}.move-row.total{border:0;padding-bottom:0;font-weight:700}
+.panel .send-answer{font:700 17px Manrope;margin:0 0 4px;color:#172033}.panel .send-why{font-size:13px;color:#66728a;margin:0 0 6px;line-height:1.5}.send-card .move-row{padding:8px 0}.send-card .backup-actions{margin-top:14px}.send-card .warning{margin-top:12px}.send-card .warning .link-btn{padding:0;margin-left:4px}
+@media(max-width:720px){.panel-head .backup-actions{justify-content:flex-end}}
