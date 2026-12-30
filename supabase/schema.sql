@@ -111,3 +111,14 @@ alter table public.recurring_payments alter column terms drop not null;
 alter table public.transfers add column if not exists to_amount numeric(16,2) check (to_amount > 0);
 
 notify pgrst, 'reload schema';
+
+-- Included from update-2.sql, so this file is always complete.
+
+-- Remember which debt a transaction paid, and how much came off that debt.
+alter table public.transactions add column if not exists debt_id uuid references public.debts(id) on delete set null;
+alter table public.transactions add column if not exists debt_amount numeric(16,2) check (debt_amount >= 0);
+
+-- Let a recurring payment (such as a loan repayment) pay off a debt.
+alter table public.recurring_payments add column if not exists debt_id uuid references public.debts(id) on delete set null;
+
+notify pgrst, 'reload schema';
