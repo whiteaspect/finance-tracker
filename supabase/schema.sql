@@ -142,3 +142,10 @@ alter table public.recurring_payments add constraint recurring_payments_period_c
 );
 
 notify pgrst, 'reload schema';
+
+-- Included from update-5.sql, so this file is always complete.
+-- The account a debt is paid from, and how many scheduled payments have been made.
+alter table public.debts add column if not exists account_id uuid references public.accounts(id) on delete set null;
+alter table public.debts add column if not exists completed_terms integer not null default 0 check (completed_terms >= 0);
+
+notify pgrst, 'reload schema';
