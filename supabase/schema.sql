@@ -132,3 +132,13 @@ alter table public.recurring_payments drop constraint if exists recurring_paymen
 alter table public.recurring_payments add constraint recurring_payments_transfer_check check (kind <> 'transfer' or (to_account_id is not null and to_account_id <> account_id));
 
 notify pgrst, 'reload schema';
+
+-- Included from update-4.sql, so this file is always complete.
+-- Let a schedule repeat every set number of days, stored as "days:28" (1 to 999).
+alter table public.recurring_payments drop constraint if exists recurring_payments_period_check;
+alter table public.recurring_payments add constraint recurring_payments_period_check check (
+  period in ('daily','weekly','biweekly','every3weeks','monthly','bimonthly','quarterly','sixmonthly','yearly')
+  or period ~ '^days:[1-9][0-9]{0,2}$'
+);
+
+notify pgrst, 'reload schema';
